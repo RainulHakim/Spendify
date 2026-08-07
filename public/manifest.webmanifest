@@ -1,0 +1,10 @@
+{
+  "name": "Spendify",
+  "short_name": "Spendify",
+  "description": "Personal spending and income tracker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9f9f7",
+  "theme_color": "#f9f9f7",
+  "orientation": "portrait"
+}
