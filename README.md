@@ -1,15 +1,39 @@
+<div align="center">
+
 # Spendify
 
-A personal spending and income tracker: log an expense from your iPhone in about
-three taps, then see where the money actually went.
+**Log an expense from your iPhone in three taps, then see where the money actually went.**
 
-- **Fast capture** — an Apple Shortcut on your home screen asks amount → category
-  → which card, and posts it. No app to open.
-- **Dashboard** — month totals, a spending breakdown, budget meters, and a pace
+[![CI](https://github.com/RainulHakim/Spendify/actions/workflows/ci.yml/badge.svg)](https://github.com/RainulHakim/Spendify/actions/workflows/ci.yml)
+[![Live](https://img.shields.io/badge/live-spendify--gray.vercel.app-2b7bd8)](https://spendify-gray.vercel.app)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?logo=supabase&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+</div>
+
+A personal spending and income tracker built around one idea: if logging a
+purchase takes longer than paying for it, you stop logging.
+
+- **Fast capture.** An Apple Shortcut on the home screen asks amount → category
+  → card and posts it to the API. No app to open.
+- **Dashboard.** Month totals, a category breakdown, budget meters and a pace
   curve against last month.
-- **Overspending warnings** — projects your pace instead of waiting for the total
-  to cross the line, so you hear about it on the 8th rather than the 30th.
-- **Income tracking** — with the source (Work Study, Parents, Scholarship, …).
+- **Overspending warnings.** It projects your pace instead of waiting for the
+  total to cross the line, so you hear about it on the 8th instead of the 30th.
+- **Income tracking**, with the source (Work Study, Parents, Scholarship, …).
+
+### Engineering highlights
+
+| Problem | Approach |
+|---|---|
+| Floating-point dollars drift | Every amount is **integer cents**, parsed once at the edge |
+| Vercel runs in UTC, so late-night purchases land in the wrong month | Month boundaries resolved in `APP_TIMEZONE`, **DST-safe**, with tests |
+| "80% of budget used" means different things on day 8 and day 28 | **Pace-based projection** with guards against one-off charges like rent |
+| Month-over-month comparisons mislead mid-month | **Like-for-like**: day 6 is compared against last month's day 6 |
+| Service-role key in a web app | Browser never talks to Supabase. Every query goes through session-checked server code, with RLS on as a backstop |
+| Chart colors | Validated 8-hue palette, colorblind-safe in light and dark, values always printed as text too |
 
 ## Stack
 
@@ -25,14 +49,14 @@ Recharts · deployed on Vercel.
 1. Make a free project at [supabase.com](https://supabase.com).
 2. Open **SQL Editor → New query**, paste all of [`supabase/schema.sql`](supabase/schema.sql), and run it.
 
-That creates the three tables and seeds your Wells Fargo Debit, Discover It, and
-Cash accounts plus a starter category list. You can change all of it later from
+That creates the three tables and seeds a few starter accounts and a category
+list. You can change all of it later from
 the Settings page — nothing here is hardcoded.
 
 ### 2. Configure the app
 
 ```bash
-cp .env.local.example .env.local
+cp .env.example .env.local
 ```
 
 Fill in `.env.local`:
@@ -56,8 +80,11 @@ Fill in `.env.local`:
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm test             # money, timezone and overspending logic
+npm test             # money, timezone, auth and overspending logic
 ```
+
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs lint, the test
+suite, a type check and a production build on every push.
 
 ### 4. Deploy
 
@@ -149,7 +176,7 @@ src/
 supabase/schema.sql
 ```
 
-## Later, if you want it
+## Roadmap
 
 - **A real home-screen widget** showing month-to-date spend: an Expo app against
   this same API. Note that iOS widgets can't contain text fields — even then,
@@ -159,3 +186,9 @@ supabase/schema.sql
   verification, and manual entry is genuinely better for spending awareness — but
   it's the natural upgrade if you get tired of typing.
 - **Recurring transactions** for rent and subscriptions.
+
+---
+
+## License
+
+[MIT](LICENSE) © Rainul Hakim
