@@ -7,7 +7,9 @@
 export function parseAmountToCents(input: string | number | null | undefined): number | null {
   if (input === null || input === undefined) return null;
 
-  const cleaned = String(input).replace(/[$,\s]/g, "").trim();
+  const cleaned = String(input)
+    .replace(/[$,\s]/g, "")
+    .trim();
   if (!cleaned) return null;
   if (!/^-?\d*\.?\d*$/.test(cleaned)) return null;
 

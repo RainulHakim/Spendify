@@ -55,7 +55,7 @@ export function TransactionList({
               <button
                 type="submit"
                 aria-label={`Delete ${formatCents(tx.amount_cents)} ${tx.category_name ?? ""} entry`}
-                className="rounded-md px-2 py-1 text-xs text-[var(--text-muted)] opacity-0 transition hover:text-[var(--status-critical)] focus:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
+                className="rounded-md px-2 py-1 text-xs text-[var(--text-muted)] opacity-0 transition group-hover:opacity-100 hover:text-[var(--status-critical)] focus:opacity-100 max-sm:opacity-100"
               >
                 Delete
               </button>

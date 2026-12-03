@@ -24,7 +24,9 @@ export function NavLinks({ variant = "inline" }: { variant?: "inline" | "bar" })
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={`flex flex-col items-center gap-1 py-3 text-xs ${
-                  active ? "font-semibold text-[var(--series-blue)]" : "text-[var(--text-secondary)]"
+                  active
+                    ? "font-semibold text-[var(--series-blue)]"
+                    : "text-[var(--text-secondary)]"
                 }`}
               >
                 {link.label}

@@ -26,7 +26,13 @@ function fold(slices: CategorySlice[]): Segment[] {
   return [...head, { id: "__other", name: `Other (${tail.length})`, color: "gray", cents, share }];
 }
 
-export function CategoryDonut({ slices, totalCents }: { slices: CategorySlice[]; totalCents: number }) {
+export function CategoryDonut({
+  slices,
+  totalCents,
+}: {
+  slices: CategorySlice[];
+  totalCents: number;
+}) {
   const segments = fold(slices);
 
   if (segments.length === 0) {

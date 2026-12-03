@@ -129,21 +129,33 @@ export default async function DashboardPage({
 
       {/* Table twin: every charted value is readable here without color. */}
       <details className="card px-5 py-4">
-        <summary className="cursor-pointer text-sm font-medium">Show the numbers as a table</summary>
+        <summary className="cursor-pointer text-sm font-medium">
+          Show the numbers as a table
+        </summary>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[26rem] text-sm">
             <thead>
               <tr className="border-b border-[var(--hairline)] text-left text-[var(--text-secondary)]">
-                <th scope="col" className="py-2 pr-3 font-medium">Category</th>
-                <th scope="col" className="py-2 pr-3 text-right font-medium">Spent</th>
-                <th scope="col" className="py-2 pr-3 text-right font-medium">Share</th>
-                <th scope="col" className="py-2 text-right font-medium">Budget</th>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  Category
+                </th>
+                <th scope="col" className="py-2 pr-3 text-right font-medium">
+                  Spent
+                </th>
+                <th scope="col" className="py-2 pr-3 text-right font-medium">
+                  Share
+                </th>
+                <th scope="col" className="py-2 text-right font-medium">
+                  Budget
+                </th>
               </tr>
             </thead>
             <tbody className="tabular">
               {current.expenseByCategory.map((slice) => (
                 <tr key={slice.id} className="border-b border-[var(--hairline)] last:border-0">
-                  <th scope="row" className="py-2 pr-3 text-left font-normal">{slice.name}</th>
+                  <th scope="row" className="py-2 pr-3 text-left font-normal">
+                    {slice.name}
+                  </th>
                   <td className="py-2 pr-3 text-right">{formatCents(slice.cents)}</td>
                   <td className="py-2 pr-3 text-right text-[var(--text-secondary)]">
                     {Math.round(slice.share * 100)}%
@@ -163,7 +175,10 @@ export default async function DashboardPage({
       <div className="card px-5 py-4">
         <div className="flex items-baseline justify-between">
           <h2 className="font-semibold">Recent</h2>
-          <Link href="/transactions" className="text-sm text-[var(--text-secondary)] underline underline-offset-2">
+          <Link
+            href="/transactions"
+            className="text-sm text-[var(--text-secondary)] underline underline-offset-2"
+          >
             See all
           </Link>
         </div>

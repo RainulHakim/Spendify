@@ -110,7 +110,12 @@ html,
 body {
   background: var(--page);
   color: var(--text-primary);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    var(--font-geist-sans),
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 

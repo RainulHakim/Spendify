@@ -7,7 +7,14 @@
  */
 export const TZ = process.env.APP_TIMEZONE || "America/New_York";
 
-type Parts = { year: number; month: number; day: number; hour: number; minute: number; second: number };
+type Parts = {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+  second: number;
+};
 
 /** Break an instant into its wall-clock parts in a given timezone. */
 export function zonedParts(date: Date, tz: string = TZ): Parts {
@@ -55,7 +62,7 @@ export function zonedTimeToUtc(
   hour = 0,
   minute = 0,
   second = 0,
-  tz: string = TZ
+  tz: string = TZ,
 ): Date {
   const guess = Date.UTC(year, month - 1, day, hour, minute, second);
   let ts = guess - offsetMs(new Date(guess), tz);

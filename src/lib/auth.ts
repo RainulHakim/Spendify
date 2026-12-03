@@ -24,7 +24,7 @@ async function hmacKey(): Promise<CryptoKey> {
     encoder.encode(secret()),
     { name: "HMAC", hash: "SHA-256" },
     false,
-    ["sign", "verify"]
+    ["sign", "verify"],
   );
 }
 
@@ -34,7 +34,10 @@ function toBase64Url(bytes: ArrayBuffer): string {
 }
 
 function fromBase64Url(value: string): Uint8Array {
-  const padded = value.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(value.length / 4) * 4, "=");
+  const padded = value
+    .replace(/-/g, "+")
+    .replace(/_/g, "/")
+    .padEnd(Math.ceil(value.length / 4) * 4, "=");
   const binary = atob(padded);
   return Uint8Array.from(binary, (c) => c.charCodeAt(0));
 }
@@ -63,7 +66,7 @@ export async function verifySessionToken(token: string | undefined | null): Prom
       "HMAC",
       await hmacKey(),
       fromBase64Url(signature) as unknown as ArrayBuffer,
-      encoder.encode(payload)
+      encoder.encode(payload),
     );
   } catch {
     return false;

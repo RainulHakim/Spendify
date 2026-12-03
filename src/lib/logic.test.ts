@@ -26,7 +26,7 @@ test("repeated cent amounts sum exactly", () => {
   // The float trap this design avoids: 0.1 + 0.2 !== 0.3
   const total = Array.from({ length: 3 }, () => parseAmountToCents("0.10") as number).reduce(
     (a, b) => a + b,
-    0
+    0,
   );
   assert.equal(total, 30);
   assert.equal(formatCents(total), "$0.30");
@@ -61,16 +61,50 @@ test("month arithmetic wraps across years", () => {
 // --- summary & alerts -------------------------------------------------------
 
 const CATEGORIES: Category[] = [
-  { id: "food", name: "Eating Out", kind: "expense", color: "orange", monthly_budget_cents: 20000, is_active: true, sort_order: 1 },
-  { id: "rent", name: "Rent", kind: "expense", color: "aqua", monthly_budget_cents: null, is_active: true, sort_order: 2 },
-  { id: "work", name: "Work Study", kind: "income", color: "blue", monthly_budget_cents: null, is_active: true, sort_order: 1 },
+  {
+    id: "food",
+    name: "Eating Out",
+    kind: "expense",
+    color: "orange",
+    monthly_budget_cents: 20000,
+    is_active: true,
+    sort_order: 1,
+  },
+  {
+    id: "rent",
+    name: "Rent",
+    kind: "expense",
+    color: "aqua",
+    monthly_budget_cents: null,
+    is_active: true,
+    sort_order: 2,
+  },
+  {
+    id: "work",
+    name: "Work Study",
+    kind: "income",
+    color: "blue",
+    monthly_budget_cents: null,
+    is_active: true,
+    sort_order: 1,
+  },
 ];
 
 const ACCOUNTS: Account[] = [
-  { id: "cash", name: "Cash", kind: "cash", last4: null, color: "aqua", is_active: true, sort_order: 1 },
+  {
+    id: "cash",
+    name: "Cash",
+    kind: "cash",
+    last4: null,
+    color: "aqua",
+    is_active: true,
+    sort_order: 1,
+  },
 ];
 
-function tx(partial: Partial<TransactionRow> & { amount_cents: number; occurred_at: string }): TransactionRow {
+function tx(
+  partial: Partial<TransactionRow> & { amount_cents: number; occurred_at: string },
+): TransactionRow {
   return {
     id: Math.random().toString(36).slice(2),
     direction: "expense",
@@ -95,8 +129,14 @@ test("summarizes expenses, income and net", () => {
   const summary = summarizeMonth(
     KEY,
     [
-      tx({ amount_cents: 5000, occurred_at: zonedTimeToUtc(2026, 6, 2, 9, 0, 0, TZ).toISOString() }),
-      tx({ amount_cents: 3000, occurred_at: zonedTimeToUtc(2026, 6, 5, 9, 0, 0, TZ).toISOString() }),
+      tx({
+        amount_cents: 5000,
+        occurred_at: zonedTimeToUtc(2026, 6, 2, 9, 0, 0, TZ).toISOString(),
+      }),
+      tx({
+        amount_cents: 3000,
+        occurred_at: zonedTimeToUtc(2026, 6, 5, 9, 0, 0, TZ).toISOString(),
+      }),
       tx({
         amount_cents: 100000,
         direction: "income",
@@ -107,7 +147,7 @@ test("summarizes expenses, income and net", () => {
     CATEGORIES,
     ACCOUNTS,
     new Map(),
-    DAY_10
+    DAY_10,
   );
 
   assert.equal(summary.expenseCents, 8000);
@@ -123,13 +163,19 @@ test("flags a category that is on pace to blow its budget", () => {
   const summary = summarizeMonth(
     KEY,
     [
-      tx({ amount_cents: 7500, occurred_at: zonedTimeToUtc(2026, 6, 4, 9, 0, 0, TZ).toISOString() }),
-      tx({ amount_cents: 7500, occurred_at: zonedTimeToUtc(2026, 6, 8, 9, 0, 0, TZ).toISOString() }),
+      tx({
+        amount_cents: 7500,
+        occurred_at: zonedTimeToUtc(2026, 6, 4, 9, 0, 0, TZ).toISOString(),
+      }),
+      tx({
+        amount_cents: 7500,
+        occurred_at: zonedTimeToUtc(2026, 6, 8, 9, 0, 0, TZ).toISOString(),
+      }),
     ],
     CATEGORIES,
     ACCOUNTS,
     new Map(),
-    DAY_10
+    DAY_10,
   );
 
   const alerts = buildAlerts(summary);
@@ -144,13 +190,19 @@ test("does not flag steady spending that lands on budget", () => {
   const summary = summarizeMonth(
     KEY,
     [
-      tx({ amount_cents: 3000, occurred_at: zonedTimeToUtc(2026, 6, 4, 9, 0, 0, TZ).toISOString() }),
-      tx({ amount_cents: 3000, occurred_at: zonedTimeToUtc(2026, 6, 8, 9, 0, 0, TZ).toISOString() }),
+      tx({
+        amount_cents: 3000,
+        occurred_at: zonedTimeToUtc(2026, 6, 4, 9, 0, 0, TZ).toISOString(),
+      }),
+      tx({
+        amount_cents: 3000,
+        occurred_at: zonedTimeToUtc(2026, 6, 8, 9, 0, 0, TZ).toISOString(),
+      }),
     ],
     CATEGORIES,
     ACCOUNTS,
     new Map(),
-    DAY_10
+    DAY_10,
   );
   assert.deepEqual(buildAlerts(summary), []);
 });
@@ -158,11 +210,16 @@ test("does not flag steady spending that lands on budget", () => {
 test("an already-exceeded budget outranks a pace warning", () => {
   const summary = summarizeMonth(
     KEY,
-    [tx({ amount_cents: 25000, occurred_at: zonedTimeToUtc(2026, 6, 4, 9, 0, 0, TZ).toISOString() })],
+    [
+      tx({
+        amount_cents: 25000,
+        occurred_at: zonedTimeToUtc(2026, 6, 4, 9, 0, 0, TZ).toISOString(),
+      }),
+    ],
     CATEGORIES,
     ACCOUNTS,
     new Map(),
-    DAY_10
+    DAY_10,
   );
 
   const alerts = buildAlerts(summary);
@@ -183,7 +240,7 @@ test("falls back to the trailing average when no budget is set", () => {
     CATEGORIES,
     ACCOUNTS,
     new Map([["rent", [60000, 60000, 60000]]]),
-    DAY_10
+    DAY_10,
   );
 
   const rent = summary.expenseByCategory.find((s) => s.id === "rent");
@@ -208,7 +265,7 @@ test("one month of history is not enough to infer a budget", () => {
     CATEGORIES,
     ACCOUNTS,
     new Map([["rent", [60000]]]),
-    DAY_10
+    DAY_10,
   );
 
   assert.equal(summary.expenseByCategory.find((s) => s.id === "rent")?.budgetCents, null);
@@ -219,11 +276,16 @@ test("a past month reports totals without pace projection", () => {
   const may = { year: 2026, month: 5 };
   const summary = summarizeMonth(
     may,
-    [tx({ amount_cents: 15000, occurred_at: zonedTimeToUtc(2026, 5, 4, 9, 0, 0, TZ).toISOString() })],
+    [
+      tx({
+        amount_cents: 15000,
+        occurred_at: zonedTimeToUtc(2026, 5, 4, 9, 0, 0, TZ).toISOString(),
+      }),
+    ],
     CATEGORIES,
     ACCOUNTS,
     new Map(),
-    DAY_10
+    DAY_10,
   );
 
   assert.equal(summary.isCurrentMonth, false);
@@ -238,11 +300,16 @@ test("a single big charge early in the month is not a pace warning", () => {
   const day3 = new Date(zonedTimeToUtc(2026, 6, 3, 12, 0, 0, TZ));
   const summary = summarizeMonth(
     KEY,
-    [tx({ amount_cents: 15000, occurred_at: zonedTimeToUtc(2026, 6, 2, 9, 0, 0, TZ).toISOString() })],
+    [
+      tx({
+        amount_cents: 15000,
+        occurred_at: zonedTimeToUtc(2026, 6, 2, 9, 0, 0, TZ).toISOString(),
+      }),
+    ],
     CATEGORIES,
     ACCOUNTS,
     new Map(),
-    day3
+    day3,
   );
 
   assert.deepEqual(buildAlerts(summary), [], "one purchase is an event, not a rate");
@@ -253,11 +320,16 @@ test("a single charge that already exceeds the budget still reports", () => {
   const day3 = new Date(zonedTimeToUtc(2026, 6, 3, 12, 0, 0, TZ));
   const summary = summarizeMonth(
     KEY,
-    [tx({ amount_cents: 25000, occurred_at: zonedTimeToUtc(2026, 6, 2, 9, 0, 0, TZ).toISOString() })],
+    [
+      tx({
+        amount_cents: 25000,
+        occurred_at: zonedTimeToUtc(2026, 6, 2, 9, 0, 0, TZ).toISOString(),
+      }),
+    ],
     CATEGORIES,
     ACCOUNTS,
     new Map(),
-    day3
+    day3,
   );
 
   const alerts = buildAlerts(summary);
@@ -275,7 +347,7 @@ test("repeated small purchases in the first week stay quiet until day 7", () => 
   assert.deepEqual(
     buildAlerts(summarizeMonth(KEY, spread, CATEGORIES, ACCOUNTS, new Map(), day5)),
     [],
-    "too early to extrapolate"
+    "too early to extrapolate",
   );
 
   const day8 = new Date(zonedTimeToUtc(2026, 6, 8, 12, 0, 0, TZ));
@@ -292,11 +364,21 @@ test("an in-progress month is compared against the same day last month", () => {
   const may = [
     tx({ amount_cents: 4000, occurred_at: zonedTimeToUtc(2026, 5, 3, 9, 0, 0, TZ).toISOString() }),
     // Late-month spending that must NOT count toward the day-10 comparison.
-    tx({ amount_cents: 90000, occurred_at: zonedTimeToUtc(2026, 5, 27, 9, 0, 0, TZ).toISOString() }),
+    tx({
+      amount_cents: 90000,
+      occurred_at: zonedTimeToUtc(2026, 5, 27, 9, 0, 0, TZ).toISOString(),
+    }),
   ];
 
   const current = summarizeMonth(KEY, june, CATEGORIES, ACCOUNTS, new Map(), DAY_10);
-  const previous = summarizeMonth({ year: 2026, month: 5 }, may, CATEGORIES, ACCOUNTS, new Map(), DAY_10);
+  const previous = summarizeMonth(
+    { year: 2026, month: 5 },
+    may,
+    CATEGORIES,
+    ACCOUNTS,
+    new Map(),
+    DAY_10,
+  );
 
   const { previousCents, label } = comparableSpend(current, previous);
   assert.equal(previousCents, 4000, "only May 1-10 counts, not the whole month");
@@ -307,13 +389,29 @@ test("an in-progress month is compared against the same day last month", () => {
 test("a closed month compares against the previous month in full", () => {
   const may = summarizeMonth(
     { year: 2026, month: 5 },
-    [tx({ amount_cents: 5000, occurred_at: zonedTimeToUtc(2026, 5, 3, 9, 0, 0, TZ).toISOString() })],
-    CATEGORIES, ACCOUNTS, new Map(), DAY_10
+    [
+      tx({
+        amount_cents: 5000,
+        occurred_at: zonedTimeToUtc(2026, 5, 3, 9, 0, 0, TZ).toISOString(),
+      }),
+    ],
+    CATEGORIES,
+    ACCOUNTS,
+    new Map(),
+    DAY_10,
   );
   const april = summarizeMonth(
     { year: 2026, month: 4 },
-    [tx({ amount_cents: 10000, occurred_at: zonedTimeToUtc(2026, 4, 3, 9, 0, 0, TZ).toISOString() })],
-    CATEGORIES, ACCOUNTS, new Map(), DAY_10
+    [
+      tx({
+        amount_cents: 10000,
+        occurred_at: zonedTimeToUtc(2026, 4, 3, 9, 0, 0, TZ).toISOString(),
+      }),
+    ],
+    CATEGORIES,
+    ACCOUNTS,
+    new Map(),
+    DAY_10,
   );
 
   const { previousCents, label } = comparableSpend(may, april);

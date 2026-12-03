@@ -31,7 +31,9 @@ export async function addTransaction(_prev: FormState, formData: FormData): Prom
   const amountCents = parseAmountToCents(String(formData.get("amount") ?? ""));
   if (!amountCents) return { error: "Enter an amount." };
 
-  const direction = (String(formData.get("direction")) === "income" ? "income" : "expense") as Direction;
+  const direction = (
+    String(formData.get("direction")) === "income" ? "income" : "expense"
+  ) as Direction;
 
   const categoryId = String(formData.get("category_id") ?? "");
   if (!categoryId) return { error: direction === "income" ? "Pick a source." : "Pick a category." };
@@ -78,7 +80,10 @@ export async function addAccount(_prev: FormState, formData: FormData): Promise<
     await createAccount({
       name,
       kind,
-      last4: String(formData.get("last4") ?? "").replace(/\D/g, "").slice(0, 4) || null,
+      last4:
+        String(formData.get("last4") ?? "")
+          .replace(/\D/g, "")
+          .slice(0, 4) || null,
       color: slot(formData.get("color")),
     });
   } catch (error) {
@@ -123,7 +128,9 @@ export async function setCategoryBudget(formData: FormData) {
   if (!id) return;
   // An empty box clears the budget and hands the category back to the
   // trailing-average check.
-  await updateCategory(id, { monthly_budget_cents: parseAmountToCents(String(formData.get("budget") ?? "")) });
+  await updateCategory(id, {
+    monthly_budget_cents: parseAmountToCents(String(formData.get("budget") ?? "")),
+  });
   refreshAll();
 }
 

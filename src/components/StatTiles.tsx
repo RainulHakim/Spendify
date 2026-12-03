@@ -60,7 +60,11 @@ export function StatTiles({
         label="Spent"
         value={formatCents(spentCents, { cents: false })}
         sub={
-          <span style={{ color: spendChange !== null && spendChange > 0 ? "var(--status-critical)" : undefined }}>
+          <span
+            style={{
+              color: spendChange !== null && spendChange > 0 ? "var(--status-critical)" : undefined,
+            }}
+          >
             {changeLabel}
           </span>
         }

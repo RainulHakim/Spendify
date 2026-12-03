@@ -140,13 +140,15 @@ export async function createAccount(input: {
   last4: string | null;
   color: PaletteSlot;
 }) {
-  const { error } = await db().from("accounts").insert({
-    name: input.name.trim(),
-    kind: input.kind,
-    last4: input.last4?.trim() || null,
-    color: input.color,
-    sort_order: 50,
-  });
+  const { error } = await db()
+    .from("accounts")
+    .insert({
+      name: input.name.trim(),
+      kind: input.kind,
+      last4: input.last4?.trim() || null,
+      color: input.color,
+      sort_order: 50,
+    });
   if (error) throw new Error(`Failed to add account: ${error.message}`);
 }
 

@@ -50,7 +50,7 @@ function bump(map: Map<string, Tally>, key: string, cents: number) {
 function toSlices(
   totals: Map<string, Tally>,
   lookup: (id: string) => { name: string; color: string },
-  grandTotal: number
+  grandTotal: number,
 ): Slice[] {
   return [...totals.entries()]
     .map(([id, tally]) => ({
@@ -75,7 +75,7 @@ export function summarizeMonth(
   categories: Category[],
   accounts: Account[],
   trailingByCategory: Map<string, number[]> = new Map(),
-  now: Date = new Date()
+  now: Date = new Date(),
 ): MonthSummary {
   const categoryById = new Map(categories.map((c) => [c.id, c]));
   const accountById = new Map(accounts.map((a) => [a.id, a]));
@@ -106,14 +106,22 @@ export function summarizeMonth(
 
   const lookupCategory = (id: string) => {
     const c = categoryById.get(id);
-    return c ? { name: c.name, color: c.color } : { name: UNCATEGORIZED.name, color: UNCATEGORIZED.color };
+    return c
+      ? { name: c.name, color: c.color }
+      : { name: UNCATEGORIZED.name, color: UNCATEGORIZED.color };
   };
   const lookupAccount = (id: string) => {
     const a = accountById.get(id);
-    return a ? { name: a.name, color: a.color } : { name: NO_ACCOUNT.name, color: NO_ACCOUNT.color };
+    return a
+      ? { name: a.name, color: a.color }
+      : { name: NO_ACCOUNT.name, color: NO_ACCOUNT.color };
   };
 
-  const expenseByCategory: CategorySlice[] = toSlices(expenseByCat, lookupCategory, expenseCents).map((slice) => {
+  const expenseByCategory: CategorySlice[] = toSlices(
+    expenseByCat,
+    lookupCategory,
+    expenseCents,
+  ).map((slice) => {
     const category = categoryById.get(slice.id);
     const explicit = category?.monthly_budget_cents ?? null;
 
@@ -195,7 +203,9 @@ export function buildAlerts(summary: MonthSummary): Alert[] {
     const budget = slice.budgetCents;
     if (!budget || budget <= 0 || slice.cents <= 0) continue;
 
-    const projected = isCurrentMonth ? Math.round((slice.cents / elapsed) * totalDays) : slice.cents;
+    const projected = isCurrentMonth
+      ? Math.round((slice.cents / elapsed) * totalDays)
+      : slice.cents;
 
     if (slice.cents > budget) {
       const over = slice.cents - budget;
@@ -210,11 +220,7 @@ export function buildAlerts(summary: MonthSummary): Alert[] {
         budgetIsImplicit: slice.budgetIsImplicit,
         message: `${formatShare(over, budget)} over ${slice.budgetIsImplicit ? "your usual" : "budget"}`,
       });
-    } else if (
-      canProject &&
-      slice.txCount >= MIN_TX_FOR_PACE &&
-      projected > budget * 1.1
-    ) {
+    } else if (canProject && slice.txCount >= MIN_TX_FOR_PACE && projected > budget * 1.1) {
       alerts.push({
         categoryId: slice.id,
         category: slice.name,
@@ -255,7 +261,10 @@ export function pctChange(current: number, previous: number): number | null {
  * month this returns last month's cumulative spend *at the same day*, so the
  * comparison is six days against six days.
  */
-export function comparableSpend(current: MonthSummary, previous: MonthSummary): {
+export function comparableSpend(
+  current: MonthSummary,
+  previous: MonthSummary,
+): {
   previousCents: number;
   label: string;
 } {

@@ -35,7 +35,7 @@ export async function POST(request: Request) {
   if (!amountCents) {
     return Response.json(
       { ok: false, message: `Couldn't read an amount from "${String(body.amount ?? "")}".` },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -48,7 +48,10 @@ export async function POST(request: Request) {
   let category = categoryName ? await findCategoryByName(categoryName, direction) : null;
   let fellBack = false;
   if (!category) {
-    category = await findCategoryByName(direction === "income" ? "Other Income" : "Other", direction);
+    category = await findCategoryByName(
+      direction === "income" ? "Other Income" : "Other",
+      direction,
+    );
     fellBack = Boolean(categoryName);
   }
 

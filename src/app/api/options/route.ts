@@ -22,6 +22,6 @@ export async function GET(request: Request) {
       expenseCategories: categories.filter((c) => c.kind === "expense").map((c) => c.name),
       incomeCategories: categories.filter((c) => c.kind === "income").map((c) => c.name),
     },
-    { headers: { "cache-control": "no-store" } }
+    { headers: { "cache-control": "no-store" } },
   );
 }

@@ -35,7 +35,9 @@ export default async function SettingsPage() {
                 style={{ background: slotVar(account.color) }}
               />
               <div className="min-w-0 flex-1">
-                <div className={`truncate text-sm ${account.is_active ? "" : "line-through opacity-50"}`}>
+                <div
+                  className={`truncate text-sm ${account.is_active ? "" : "line-through opacity-50"}`}
+                >
                   {account.name}
                 </div>
                 <div className="text-xs text-[var(--text-secondary)]">

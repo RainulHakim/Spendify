@@ -95,7 +95,7 @@ Add these ten actions in order.
 - List: **Dictionary Value** (the output of step 6)
 - Prompt: `Which card?`
 
-> Both "Choose from List" actions produce something called *Chosen Item*. When
+> Both "Choose from List" actions produce something called _Chosen Item_. When
 > you insert variables in the next step, tap the variable and confirm it points
 > at the right action — Shortcuts shows you which one you're picking.
 
@@ -109,12 +109,12 @@ Add these ten actions in order.
   - Headers: `Authorization` → `Bearer YOUR_SHORTCUT_TOKEN`
   - Request Body: **JSON**, then add four text fields:
 
-| Key | Type | Value |
-|---|---|---|
-| `amount` | Text | **Provided Input** (from step 1) |
-| `type` | Text | `expense` |
-| `category` | Text | **Chosen Item** from step 5 |
-| `account` | Text | **Chosen Item** from step 7 |
+| Key        | Type | Value                            |
+| ---------- | ---- | -------------------------------- |
+| `amount`   | Text | **Provided Input** (from step 1) |
+| `type`     | Text | `expense`                        |
+| `category` | Text | **Chosen Item** from step 5      |
+| `account`  | Text | **Chosen Item** from step 7      |
 
 ### 9 · Read the confirmation
 
@@ -144,14 +144,14 @@ Then check the dashboard; the entry should be there.
 
 Pick whichever suits you — you can do all of them.
 
-| Where | How |
-|---|---|
-| **Home screen icon** | In the Shortcut's ⓘ settings → **Add to Home Screen** |
-| **Action Button** | Settings → Action Button → Shortcut → Log Expense *(iPhone 15 Pro and newer)* |
-| **Control Center** | Swipe down → **+** → Add a control → Shortcuts → Log Expense *(iOS 18+)* |
-| **Lock Screen** | Long-press the lock screen → Customize → add a Shortcuts widget |
-| **Back Tap** | Settings → Accessibility → Touch → Back Tap → Double Tap → Log Expense |
-| **"Hey Siri, log expense"** | Works automatically — the Shortcut's name is the phrase |
+| Where                       | How                                                                           |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| **Home screen icon**        | In the Shortcut's ⓘ settings → **Add to Home Screen**                         |
+| **Action Button**           | Settings → Action Button → Shortcut → Log Expense _(iPhone 15 Pro and newer)_ |
+| **Control Center**          | Swipe down → **+** → Add a control → Shortcuts → Log Expense _(iOS 18+)_      |
+| **Lock Screen**             | Long-press the lock screen → Customize → add a Shortcuts widget               |
+| **Back Tap**                | Settings → Accessibility → Touch → Back Tap → Double Tap → Log Expense        |
+| **"Hey Siri, log expense"** | Works automatically — the Shortcut's name is the phrase                       |
 
 The Action Button and Back Tap are the fastest: no home screen, no unlocking a
 folder, just press and type.
@@ -164,7 +164,7 @@ Duplicate **Log Expense** (long-press → Duplicate), rename it **Log Income**, 
 change three things:
 
 1. Step 1 prompt → `How much came in?`
-2. Step 4 key → `incomeCategories` *(instead of `expenseCategories`)*
+2. Step 4 key → `incomeCategories` _(instead of `expenseCategories`)_
 3. Step 8 body → `type` = `income`
 
 Then delete steps 6 and 7 and the `account` field in step 8 — income isn't paid

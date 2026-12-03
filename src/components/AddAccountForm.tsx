@@ -5,7 +5,13 @@ import { useRouter } from "next/navigation";
 import { addAccount, addCategoryAction, type FormState } from "@/app/(app)/actions";
 import { PALETTE_SLOTS, slotVar } from "@/lib/types";
 
-function ColorPicker({ name = "color", defaultValue = "blue" }: { name?: string; defaultValue?: string }) {
+function ColorPicker({
+  name = "color",
+  defaultValue = "blue",
+}: {
+  name?: string;
+  defaultValue?: string;
+}) {
   return (
     <fieldset>
       <legend className="mb-1.5 text-sm text-[var(--text-secondary)]">Color</legend>
@@ -59,7 +65,13 @@ export function AddAccountForm() {
           <option value="debit">Debit</option>
           <option value="cash">Cash</option>
         </select>
-        <input name="last4" inputMode="numeric" placeholder="Last 4" maxLength={4} className={INPUT} />
+        <input
+          name="last4"
+          inputMode="numeric"
+          placeholder="Last 4"
+          maxLength={4}
+          className={INPUT}
+        />
       </div>
 
       <ColorPicker />
@@ -96,7 +108,9 @@ export function AddCategoryForm({ kind }: { kind: "expense" | "income" }) {
   return (
     <form ref={ref} action={action} className="space-y-3 border-t border-[var(--hairline)] pt-4">
       <input type="hidden" name="kind" value={kind} />
-      <p className="text-sm font-medium">{kind === "income" ? "Add an income source" : "Add a category"}</p>
+      <p className="text-sm font-medium">
+        {kind === "income" ? "Add an income source" : "Add a category"}
+      </p>
 
       <div className="flex gap-3">
         <input

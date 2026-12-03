@@ -16,7 +16,7 @@ async function tokenExpiringAt(expiresAt: number): Promise<string> {
     encoder.encode(process.env.SESSION_SECRET as string),
     { name: "HMAC", hash: "SHA-256" },
     false,
-    ["sign"]
+    ["sign"],
   );
   const payload = String(expiresAt);
   const sig = await crypto.subtle.sign("HMAC", key, encoder.encode(payload));

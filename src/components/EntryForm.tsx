@@ -31,7 +31,7 @@ export function EntryForm({
 
   const visibleCategories = useMemo(
     () => categories.filter((c) => c.kind === direction),
-    [categories, direction]
+    [categories, direction],
   );
 
   // Clear the "Saved" note on a timer. The state change happens in the

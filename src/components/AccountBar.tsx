@@ -20,7 +20,10 @@ export function AccountBar({ slices }: { slices: Slice[] }) {
           <div
             key={slice.id}
             className="h-full first:rounded-l-full last:rounded-r-full"
-            style={{ width: `${Math.max(slice.share * 100, 1)}%`, background: slotVar(slice.color) }}
+            style={{
+              width: `${Math.max(slice.share * 100, 1)}%`,
+              background: slotVar(slice.color),
+            }}
             title={`${slice.name}: ${formatCents(slice.cents)}`}
           />
         ))}
