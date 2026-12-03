@@ -1,0 +1,3 @@
+# Bulk formatting commits, skipped by git blame (git config blame.ignoreRevsFile .git-blame-ignore-revs)
+# style: format with Prettier
+19cdbb6569ab1f43a4386c6cdc46a16dcfc85c48
